@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="https://mikhub-dev.github.io/RoutineSite/famzak-verrou.js?v=3" onerror="document.documentElement.hidden=true"></script>
+<script src="https://mikhub-dev.github.io/RoutineSite/famzak-recherche.js?v=1" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>IASite — Accueil</title>
@@ -1818,7 +1819,9 @@ $('#sq').addEventListener('input', ()=>{
   $('#sres').innerHTML = hits.length ? hits.map(({it})=> it.step ? `<a data-step="${it.step}">${hl(it.t)}<small>${it.s}</small></a>`
       : it.de !== undefined ? `<a data-sgo="${it.go}" data-de="${it.de}">${hl(it.t.length>140?it.t.slice(0,140)+'…':it.t)}<small>Page ${esc(it.s)}</small>${(x => x ? `<small class="extrait">${hl(x)}</small>` : '')(extraitDe(it.txt, words))}</a>`
       : `<a data-sgo="${it.go}" data-q="${esc(it.q||'')}" data-pa="${it.pa||''}">${hl(it.t.length>140?it.t.slice(0,140)+'…':it.t)}<small>${esc(it.s)}</small></a>`).join('')
-    : '<p class="note">Aucun résultat.</p>';
+    : '<p class="note">Aucun résultat dans IASite.</p>';
+  /* Recherche commune FamZakSites : les autres sites, à la suite (famzak-recherche.js, servi par RoutineSite). */
+  if(window.FamZakRecherche) window.FamZakRecherche.completer($('#sres'), raw);
 });
 $('#sres').addEventListener('click', e=>{
   const a = e.target.closest('[data-sgo]'); if(!a) return;
